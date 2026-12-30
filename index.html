@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10142f">
+<title>给你的一封新年信</title>
+<meta name="description" content="拆开信封，点亮新年的第一场烟花。">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="给你的一封新年信">
+<meta property="og:description" content="拆开信封，点亮新年的第一场烟花。">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #49362f;
+  --wine: #782d38;
+  --gold: #c6a16b;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", "PMingLiU", serif;
+}
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #10142f;
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button:focus-visible {
+  outline: 2px solid #f7d797;
+  outline-offset: 6px;
+}
+[tabindex="-1"]:focus {
+  outline: none;
+}
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 43%, #34375b 0%, #242949 31%, transparent 67%),
+    radial-gradient(ellipse at 16% 87%, #242441 0%, transparent 47%),
+    linear-gradient(155deg, #101630, #141932 54%, #0c1027);
+}
+.sky::before, .sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sky::before {
+  background-image:
+    radial-gradient(circle at 11px 17px, #ffe8b7 0 .7px, transparent 1.1px),
+    radial-gradient(circle at 69px 83px, #e4e3f6 0 .55px, transparent 1px),
+    radial-gradient(circle at 117px 29px, #f7e0ac 0 .8px, transparent 1.3px),
+    radial-gradient(circle at 43px 127px, #bfc6ea 0 .65px, transparent 1px),
+    radial-gradient(circle at 163px 116px, #fff2d4 0 .5px, transparent 1px);
+  background-size: 181px 157px, 137px 173px, 229px 213px, 197px 231px, 251px 189px;
+  opacity: .58;
+}
+.sky::after {
+  background:
+    radial-gradient(ellipse at center, transparent 34%, rgba(5, 8, 25, .29) 100%),
+    repeating-linear-gradient(116deg, transparent 0 3px, rgba(255,255,255,.008) 3px 4px);
+}
+.star {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s, 9px);
+  height: var(--s, 9px);
+  color: #f9dfa7;
+  opacity: var(--o, .8);
+  filter: drop-shadow(0 0 5px #f7c780);
+}
+.star::before, .star::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 60%, 50% 100%, 41% 60%, 0 50%, 41% 40%);
+}
+.star::after {
+  transform: rotate(45deg) scale(.45);
+  opacity: .6;
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+main {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(32px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+#fireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene {
+  position: relative;
+  width: min(100%, 374px);
+  text-align: center;
+  isolation: isolate;
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -60px -50px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(240, 202, 139, .085), transparent 69%);
+  pointer-events: none;
+}
+.paper {
+  background-color: #f4e8d1;
+  background-image:
+    repeating-linear-gradient(13deg, transparent 0 3px, rgba(133,94,51,.026) 3px 3.6px, transparent 3.6px 7px),
+    repeating-linear-gradient(102deg, transparent 0 4px, rgba(255,255,255,.15) 4px 4.6px, transparent 4.6px 9px),
+    radial-gradient(ellipse at 27% 13%, rgba(255,255,255,.63), transparent 68%),
+    linear-gradient(125deg, #f4e8d1, #f8eedc 53%, #ebdabd);
+}
+.cover {
+  padding-top: 28px;
+  padding-bottom: 6px;
+}
+.envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.48;
+  perspective: 1050px;
+  filter: drop-shadow(0 24px 26px rgba(3,5,20,.35));
+}
+@supports not (aspect-ratio: 1) {
+  .envelope { padding-bottom: 67.57%; }
+  .seal { padding-bottom: 17.5%; }
+}
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: linear-gradient(170deg, #bba17b, #e1ccaa 58%, #b99970);
+  box-shadow: inset 0 0 0 1px #f9eccf, 0 2px 2px #967950;
+}
+.insert {
+  position: absolute;
+  inset: 5% 5% 7%;
+  border-radius: 3px;
+  border: 1px solid #d6bd94;
+  box-shadow: 0 -2px 5px #6c4d3426;
+}
+.insert::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #c8ac795c;
+}
+.pocket {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.fold {
+  position: absolute;
+  inset: 0;
+}
+.fold-left {
+  clip-path: polygon(0 0, 54% 55%, 0 100%);
+  background-color: #e9d7b8;
+  background-image:
+    repeating-linear-gradient(38deg, transparent 0 4px, #916b3c08 4px 5px),
+    linear-gradient(128deg, #f7ebd5, #e2cda9 75%);
+}
+.fold-right {
+  clip-path: polygon(100% 0, 46% 55%, 100% 100%);
+  background-image:
+    repeating-linear-gradient(128deg, transparent 0 4px, #916b3c08 4px 5px),
+    linear-gradient(230deg, #f7ead0, #dfc8a4 73%);
+}
+.fold-bottom-shadow {
+  clip-path: polygon(0 99%, 47% 45%, 50% 44%, 53% 45%, 100% 99%, 100% 100%, 0 100%);
+  background: #af906982;
+}
+.fold-bottom {
+  clip-path: polygon(0 100%, 47% 46%, 50% 45%, 53% 46%, 100% 100%);
+  background-image:
+    repeating-linear-gradient(12deg, transparent 0 3px, #9d74450a 3px 3.6px, transparent 3.6px 6px),
+    linear-gradient(174deg, #f9eed9, #f3e6ce 67%, #e9d6b6);
+}
+.flap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 3px 2px #70512c40);
+}
+.flap-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 54% 56%, 52% 57.4%, 50% 58%, 48% 57.4%, 46% 56%);
+  border-radius: 5px;
+  backface-visibility: hidden;
+}
+.flap-front {
+  background-image:
+    repeating-linear-gradient(14deg, transparent 0 3px, #99764709 3px 3.7px, transparent 3.7px 7px),
+    repeating-linear-gradient(96deg, transparent 0 5px, #ffffff28 5px 5.6px),
+    radial-gradient(ellipse at 50% 0, #fff8e9, #f5e8cf 52%, #e1cba9);
+}
+.flap-inner {
+  transform: rotateX(180deg);
+  transform-origin: center center;
+  clip-path: polygon(0 100%, 100% 100%, 54% 44%, 50% 42%, 46% 44%);
+  background: linear-gradient(#cfb48d, #f0ddbd);
+}
+.recipient {
+  position: absolute;
+  top: 15.5%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: #5c4031;
+  font-size: clamp(21px, 6.1vw, 27px);
+  font-weight: 500;
+  letter-spacing: .17em;
+  text-indent: .17em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 55%;
+  left: 50%;
+  width: 17.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  border-radius: 46% 54% 48% 52% / 52% 45% 55% 48%;
+  background:
+    radial-gradient(ellipse at 35% 22%, #ce6d65 0%, transparent 21%),
+    radial-gradient(ellipse at 43% 36%, #a83e49, #842735 55%, #5f1728 80%, #9e3e43);
+  box-shadow:
+    inset 1px 2px 2px #f498795e,
+    inset -2px -3px 4px #43101db0,
+    0 2px 1px #5b1726,
+    0 5px 7px #59362250;
+}
+.seal::before, .seal::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.seal::before {
+  inset: 10%;
+  border: 1px solid #da8671;
+  box-shadow: 0 1px 1px #4d1023, inset 0 1px 3px #531521;
+}
+.seal::after {
+  inset: 15%;
+  border: 1px solid #d6a36790;
+}
+.seal svg {
+  position: absolute;
+  width: 56%;
+  height: 56%;
+  top: 22%;
+  left: 22%;
+  color: #ebc88c;
+  filter: drop-shadow(0 1px 0 #621a26);
+}
+.cover-ornament {
+  display: block;
+  width: 100px;
+  height: 20px;
+  margin: 31px auto 19px;
+  color: #d9b983;
+}
+.action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  min-width: 166px;
+  padding: 12px 27px;
+  border: 1px solid #ddc18b9e;
+  border-radius: 40px;
+  background: linear-gradient(145deg, #ffffff0e, #f2d7a007);
+  box-shadow: inset 0 0 12px #e6bc7108, 0 4px 20px #090e2421;
+  color: #f3dfb7;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  transition: background-color .2s, transform .2s, box-shadow .2s;
+}
+.action:active {
+  transform: scale(.97);
+}
+.action:disabled {
+  cursor: default;
+}
+@media (hover: hover) {
+  .action:hover {
+    background-color: #f2cd8614;
+    box-shadow: 0 0 20px #e9bf7818;
+  }
+}
+.cover.opening .seal {
+  animation: unseal .28s ease-in forwards;
+}
+.cover.opening .flap {
+  animation: unfold .58s .12s cubic-bezier(.35, .05, .2, 1) forwards;
+}
+.cover.opening .insert {
+  animation: draw-letter .33s .42s ease-out forwards;
+}
+.cover.opening .action,
+.cover.opening .cover-ornament {
+  opacity: 0;
+  transition: opacity .18s;
+}
+.cover.opening .envelope {
+  animation: depart .23s .55s ease-in forwards;
+}
+@keyframes unseal {
+  to { opacity: 0; transform: translate(-50%, -32%) rotate(7deg) scale(.85); }
+}
+@keyframes unfold {
+  0% { transform: rotateX(0deg); }
+  100% { transform: rotateX(174deg); }
+}
+@keyframes draw-letter {
+  to { transform: translateY(-26%); }
+}
+@keyframes depart {
+  to { opacity: 0; transform: translateY(15px) scale(.98); }
+}
+.sheet {
+  position: relative;
+  width: 100%;
+  padding: 45px clamp(27px, 8.2vw, 40px) 38px;
+  border: 1px solid #f9ebd4;
+  border-radius: 5px;
+  color: var(--ink);
+  box-shadow:
+    0 28px 50px #06091d54,
+    0 8px 18px #05081b2b,
+    inset 0 0 42px #ad855221;
+}
+.sheet::before, .sheet::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 2px;
+}
+.sheet::before {
+  inset: 10px;
+  border: 1px solid #b997626b;
+}
+.sheet::after {
+  inset: 14px;
+  border: 1px solid #b997622b;
+}
+.corner {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  color: #b69159;
+  opacity: .82;
+  pointer-events: none;
+}
+.corner.tl { top: 10px; left: 10px; }
+.corner.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.corner.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.corner.br { bottom: 10px; right: 10px; transform: scale(-1); }
+.letter {
+  animation: arrive .48s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(18px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.botanical {
+  display: block;
+  width: 104px;
+  height: 66px;
+  margin: 0 auto 27px;
+  color: #aa8048;
+}
+.letter-copy {
+  text-align: left;
+}
+h1, h2, p {
+  margin: 0;
+}
+.letter h2 {
+  color: #722f38;
+  font-size: clamp(21px, 5.9vw, 26px);
+  font-weight: 600;
+  letter-spacing: .055em;
+  line-height: 1.65;
+}
+.letter p {
+  margin-top: 20px;
+  font-size: clamp(16px, 4.55vw, 18px);
+  line-height: 2;
+  letter-spacing: .055em;
+  text-wrap: pretty;
+}
+.letter p:last-child {
+  color: #7d6049;
+  margin-top: 18px;
+  font-size: clamp(14px, 4vw, 16px);
+  letter-spacing: .04em;
+}
+.letter .action {
+  margin-top: 33px;
+  color: #ffefd0;
+  background: linear-gradient(145deg, #8b3742, #702632);
+  border: 1px solid #8a3941;
+  box-shadow: inset 0 0 0 3px #782d38, inset 0 0 0 4px #d9b27c75, 0 5px 13px #7c353127;
+}
+.letter .action:focus-visible {
+  outline-color: #8f5b32;
+}
+.letter .action:hover {
+  background-color: #903e48;
+}
+.letter.leaving {
+  animation: fade-letter .28s ease-in forwards;
+}
+@keyframes fade-letter {
+  to { opacity: 0; transform: translateY(-5px) scale(.99); }
+}
+.blessing {
+  position: relative;
+  animation: arrive .48s ease-out both;
+}
+.blessing .sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: clamp(414px, 116vw, 480px);
+  padding: 52px clamp(26px, 7vw, 37px) 48px;
+  background-color: #f7ecd6;
+  background-image:
+    repeating-linear-gradient(13deg, transparent 0 3px, #8a5f3307 3px 3.6px, transparent 3.6px 7px),
+    repeating-linear-gradient(102deg, transparent 0 4px, #ffffff29 4px 4.6px, transparent 4.6px 9px),
+    radial-gradient(ellipse at 50% 41%, #fffaf0, transparent 68%),
+    linear-gradient(130deg, #f1e1c4, #fbf0da 54%, #f0debd);
+  box-shadow: 0 24px 55px #06091d60, 0 0 40px #e7b45d1c, inset 0 0 45px #bb8d4521;
+}
+.blessing .botanical {
+  width: 132px;
+  height: 84px;
+  margin-bottom: 29px;
+}
+.blessing h2 {
+  font-size: clamp(21px, 6.1vw, 28px);
+  line-height: 1.65;
+  letter-spacing: .035em;
+  color: #7a2c36;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.divider {
+  display: block;
+  width: 104px;
+  height: 21px;
+  color: #b58b50;
+  margin: 20px auto;
+}
+.blessing p {
+  max-width: 15em;
+  font-size: clamp(16px, 4.55vw, 18px);
+  font-weight: 400;
+  line-height: 2.1;
+  letter-spacing: .06em;
+  text-wrap: balance;
+}
+.small-flower {
+  display: block;
+  margin: 30px auto 0;
+  height: 27px;
+  width: 27px;
+  color: #b88e53;
+}
+.lights {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.light {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  border-radius: 50%;
+  background: #fff4c8;
+  box-shadow:
+    0 0 3px 1px #ffdc82,
+    0 0 9px 3px #eeb557a1,
+    0 0 19px 6px #e9ad482e;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.2);
+  animation: illuminate .65s cubic-bezier(.2,.65,.25,1) calc(.22s + var(--i) * .075s) forwards;
+}
+.light.spark::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  background: #fff2bf;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+@keyframes illuminate {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+  55% { opacity: 1; transform: translate(-50%, -50%) scale(1.35); }
+  100% { opacity: .94; transform: translate(-50%, -50%) scale(1); }
+}
+@media (max-width: 350px) {
+  main { padding-left: 18px; padding-right: 18px; }
+  .sheet { padding-left: 26px; padding-right: 26px; }
+  .letter .botanical { margin-bottom: 21px; height: 56px; }
+  .letter p { margin-top: 16px; }
+  .letter .action { margin-top: 25px; }
+  .blessing h2 { font-size: 21px; letter-spacing: .015em; }
+  .blessing p { letter-spacing: .035em; }
+}
+@media (max-height: 600px) {
+  main { padding-top: 24px; padding-bottom: 24px; }
+  .letter .sheet { padding-top: 32px; padding-bottom: 30px; }
+  .letter .botanical { height: 48px; margin-bottom: 16px; }
+  .letter p { margin-top: 14px; line-height: 1.85; }
+  .letter .action { margin-top: 23px; }
+  .blessing .sheet { min-height: 390px; padding-top: 36px; padding-bottom: 36px; }
+}
+@media (max-height: 480px) and (min-width: 560px) {
+  main { padding-block: 14px; }
+  .blessing .sheet { min-height: min(100svh - 28px, 380px); padding-block: 22px; }
+  .blessing .botanical { height: 54px; margin-bottom: 12px; }
+  .blessing .divider { margin-block: 9px; }
+  .blessing .small-flower { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .light {
+    opacity: .94;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="flower" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+      <path id="petal" d="M0-3C-3-6-8-8-7-13C-6-17-2-18 0-15C2-18 6-17 7-13C8-8 3-6 0-3Z"/>
+      <use href="#petal" transform="rotate(72)"/>
+      <use href="#petal" transform="rotate(144)"/>
+      <use href="#petal" transform="rotate(216)"/>
+      <use href="#petal" transform="rotate(288)"/>
+      <circle r="3.2" fill="currentColor" stroke="none"/>
+      <path d="M0-5V-9M4.8-1.5L8.6-2.8M3 4L5.3 7.3M-3 4L-5.3 7.3M-4.8-1.5L-8.6-2.8" stroke-width=".8"/>
+    </g>
+    <symbol id="ornament" viewBox="0 0 104 20">
+      <g fill="none" stroke="currentColor" stroke-width=".8">
+        <path d="M1 10H38M66 10H103"/>
+        <path d="M45 10L52 3L59 10L52 17Z"/>
+        <path d="M41 10L45 7L49 10L45 13ZM55 10L59 7L63 10L59 13Z"/>
+      </g>
+      <g fill="currentColor">
+        <circle cx="52" cy="10" r="1.8"/>
+        <circle cx="1.5" cy="10" r="1.2"/>
+        <circle cx="102.5" cy="10" r="1.2"/>
+      </g>
+    </symbol>
+    <symbol id="corner-art" viewBox="0 0 36 36">
+      <g fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round">
+        <path d="M0 32V0H32M4 23V4H23"/>
+        <path d="M4 17Q17 17 17 4M4 12Q12 12 12 4"/>
+        <path d="M7 7L19 19"/>
+        <path d="M14 14Q21 12 24 17Q18 19 14 14ZM14 14Q12 21 17 24Q19 18 14 14Z"/>
+      </g>
+      <circle cx="4" cy="4" r="1.6" fill="currentColor"/>
+      <circle cx="21" cy="21" r="1.25" fill="currentColor"/>
+    </symbol>
+    <symbol id="branch" viewBox="0 0 140 88">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 76C39 69 55 60 70 43C82 30 100 24 121 24" stroke-width="1.7"/>
+        <path d="M40 67Q48 53 42 36M54 59Q70 61 84 54Q99 48 111 53M70 43Q68 32 77 17M92 29Q102 35 113 34" stroke-width="1.15"/>
+        <path d="M48 55Q34 53 28 42Q43 42 48 55ZM53 61Q63 69 76 66Q66 58 53 61ZM71 40Q57 36 54 24Q66 27 71 40ZM91 29Q87 19 92 12Q100 20 91 29ZM88 53Q99 61 107 58Q100 51 88 53Z" fill="currentColor" fill-opacity=".13" stroke-width="1"/>
+        <path d="M31 70Q27 63 30 57Q38 61 31 70ZM108 24Q112 15 119 14Q119 21 108 24Z" fill="currentColor" fill-opacity=".25" stroke-width=".8"/>
+      </g>
+      <g color="#9b4650">
+        <use href="#flower" transform="translate(43 34) rotate(-14) scale(.73)"/>
+        <use href="#flower" transform="translate(77 17) rotate(12) scale(.59)"/>
+        <use href="#flower" transform="translate(84 51) rotate(25) scale(.88)"/>
+      </g>
+      <g fill="#a54d51" stroke="#98424a" stroke-width=".5">
+        <ellipse cx="121" cy="23" rx="3.3" ry="4.4" transform="rotate(54 121 23)"/>
+        <ellipse cx="113" cy="34" rx="2.5" ry="3.4" transform="rotate(78 113 34)"/>
+        <ellipse cx="111" cy="53" rx="2.6" ry="3.8" transform="rotate(-54 111 53)"/>
+      </g>
+      <g fill="currentColor">
+        <path d="M21 18L22.5 23L27 24L22.5 25L21 30L19.5 25L15 24L19.5 23Z"/>
+        <path d="M119 63L120 67L124 68L120 69L119 73L118 69L114 68L118 67Z"/>
+        <circle cx="32" cy="13" r="1.3"/>
+        <circle cx="102" cy="73" r="1.4"/>
+        <circle cx="128" cy="43" r="1"/>
+        <circle cx="59" cy="14" r=".9"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <i class="star" style="--x:12%;--y:15%;--s:9px"></i>
+  <i class="star" style="--x:29%;--y:8%;--s:5px;--o:.6"></i>
+  <i class="star" style="--x:77%;--y:12%;--s:13px"></i>
+  <i class="star" style="--x:88%;--y:26%;--s:6px"></i>
+  <i class="star" style="--x:6%;--y:48%;--s:7px;--o:.65"></i>
+  <i class="star" style="--x:93%;--y:61%;--s:10px"></i>
+  <i class="star" style="--x:14%;--y:78%;--s:12px"></i>
+  <i class="star" style="--x:71%;--y:84%;--s:6px"></i>
+  <i class="star" style="--x:36%;--y:91%;--s:8px;--o:.7"></i>
+  <i class="star" style="--x:85%;--y:94%;--s:5px"></i>
+  <i class="star" style="--x:52%;--y:5%;--s:5px;--o:.5"></i>
+</div>
+
+<main>
+  <canvas id="fireworks" hidden aria-hidden="true"></canvas>
+  <div class="scene">
+    <section id="cover" class="cover" aria-labelledby="cover-title">
+      <div class="envelope">
+        <div class="envelope-back" aria-hidden="true"></div>
+        <div class="insert paper" aria-hidden="true"></div>
+        <div class="pocket" aria-hidden="true">
+          <div class="fold fold-left"></div>
+          <div class="fold fold-right"></div>
+          <div class="fold fold-bottom-shadow"></div>
+          <div class="fold fold-bottom"></div>
+        </div>
+        <div class="flap">
+          <div class="flap-face flap-front">
+            <h1 id="cover-title" class="recipient">给你的一封信</h1>
+          </div>
+          <div class="flap-face flap-inner" aria-hidden="true"></div>
+        </div>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="-20 -20 40 40"><use href="#flower"/></svg>
+        </div>
+      </div>
+      <svg class="cover-ornament" aria-hidden="true"><use href="#ornament"/></svg>
+      <button id="open-button" class="action" type="button">拆开信封</button>
+    </section>
+
+    <section id="letter" class="letter" aria-labelledby="letter-title" hidden>
+      <div class="sheet paper">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner-art"/></svg>
+        <svg class="corner tr" aria-hidden="true"><use href="#corner-art"/></svg>
+        <svg class="corner bl" aria-hidden="true"><use href="#corner-art"/></svg>
+        <svg class="corner br" aria-hidden="true"><use href="#corner-art"/></svg>
+        <svg class="botanical" viewBox="0 0 140 88" aria-hidden="true"><use href="#branch"/></svg>
+        <div class="letter-copy">
+          <h2 id="letter-title" tabindex="-1">新年好。</h2>
+          <p>愿你今年有时间做喜欢的事，也有底气按自己的节奏走。</p>
+          <p>最后一句祝福，留给你亲手点亮。</p>
+        </div>
+        <button id="light-button" class="action" type="button">点亮新年</button>
+      </div>
+    </section>
+
+    <section id="blessing" class="blessing" aria-labelledby="blessing-title" hidden>
+      <div class="sheet paper">
+        <svg class="corner tl" aria-hidden="true"><use href="#corner-art"/></svg>
+        <svg class="corner tr" aria-hidden="true"><use href="#corner-art"/></svg>
+        <svg class="corner bl" aria-hidden="true"><use href="#corner-art"/></svg>
+        <svg class="corner br" aria-hidden="true"><use href="#corner-art"/></svg>
+        <svg class="botanical" viewBox="0 0 140 88" aria-hidden="true"><use href="#branch"/></svg>
+        <h2 id="blessing-title" tabindex="-1">元旦快乐！</h2>
+        <svg class="divider" aria-hidden="true"><use href="#ornament"/></svg>
+        <p>愿你今年最想做的那件事，有一个让你开心的开头。</p>
+        <svg class="small-flower" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#flower"/></svg>
+      </div>
+      <div class="lights" aria-hidden="true">
+        <i class="light spark" style="--x:50%;--y:0%;--i:0;--size:5px"></i>
+        <i class="light" style="--x:31%;--y:0%;--i:1;--size:3px"></i>
+        <i class="light" style="--x:69%;--y:0%;--i:1;--size:3px"></i>
+        <i class="light" style="--x:13%;--y:0%;--i:2"></i>
+        <i class="light" style="--x:87%;--y:0%;--i:2"></i>
+        <i class="light spark" style="--x:0%;--y:5%;--i:3"></i>
+        <i class="light spark" style="--x:100%;--y:5%;--i:3"></i>
+        <i class="light" style="--x:0%;--y:17%;--i:4;--size:3px"></i>
+        <i class="light" style="--x:100%;--y:17%;--i:4;--size:3px"></i>
+        <i class="light" style="--x:0%;--y:30%;--i:5"></i>
+        <i class="light" style="--x:100%;--y:30%;--i:5"></i>
+        <i class="light" style="--x:0%;--y:43%;--i:6;--size:3px"></i>
+        <i class="light" style="--x:100%;--y:43%;--i:6;--size:3px"></i>
+        <i class="light spark" style="--x:0%;--y:56%;--i:7"></i>
+        <i class="light spark" style="--x:100%;--y:56%;--i:7"></i>
+        <i class="light" style="--x:0%;--y:69%;--i:8;--size:3px"></i>
+        <i class="light" style="--x:100%;--y:69%;--i:8;--size:3px"></i>
+        <i class="light" style="--x:0%;--y:82%;--i:9"></i>
+        <i class="light" style="--x:100%;--y:82%;--i:9"></i>
+        <i class="light spark" style="--x:0%;--y:95%;--i:10"></i>
+        <i class="light spark" style="--x:100%;--y:95%;--i:10"></i>
+        <i class="light" style="--x:13%;--y:100%;--i:11;--size:3px"></i>
+        <i class="light" style="--x:87%;--y:100%;--i:11;--size:3px"></i>
+        <i class="light" style="--x:31%;--y:100%;--i:12"></i>
+        <i class="light" style="--x:69%;--y:100%;--i:12"></i>
+        <i class="light spark" style="--x:50%;--y:100%;--i:13;--size:5px"></i>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const cover = document.getElementById('cover');
+  const letter = document.getElementById('letter');
+  const blessing = document.getElementById('blessing');
+  const openButton = document.getElementById('open-button');
+  const lightButton = document.getElementById('light-button');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let state = 'cover';
+
+  // A link without a recipient still opens a complete card.
+  function personalize() {
+    const encoded = new URLSearchParams(location.search).get('to');
+    if (!encoded || !/^[A-Za-z0-9_-]{2,16}$/.test(encoded)) return;
+    let name;
+    try {
+      const bytes = atob(encoded.replace(/-/g, '+').replace(/_/g, '/'));
+      name = new TextDecoder('utf-8', { fatal: true }).decode(
+        Uint8Array.from(bytes, character => character.charCodeAt(0))
+      );
+    } catch {
+      return;
+    }
+    if (!/^[\u3400-\u9fff]{1,4}$/.test(name)) return;
+    document.getElementById('cover-title').textContent = name + '亲启';
+    document.getElementById('letter-title').textContent = name + '，新年好。';
+    document.getElementById('blessing-title').textContent = name + '，元旦快乐！';
+  }
+  personalize();
+
+  function showFireworks() {
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    canvas.hidden = false;
+
+    const gold = ['#ffbd62', '#ffe4a0', '#fff1c9'];
+    const rose = ['#ff8492', '#ffb697', '#ffdec4'];
+    const lift = 430;
+    const bloom = 1950;
+    const bursts = [
+      { delay: 0, colors: gold, count: 54 },
+      { delay: 370, colors: rose, count: 43 },
+      { delay: 830, colors: gold, count: 48 },
+      { delay: 1120, colors: rose, count: 34 }
+    ];
+
+    // Keep each burst's rays and glints in place when the phone rotates.
+    for (const burst of bursts) {
+      burst.rays = Array.from({ length: burst.count }, (_, i) => {
+        const angle = (i + Math.random() * .55) * 2 * Math.PI / burst.count;
+        const length = (.78 + Math.random() * .25) * (i % 3 === 0 ? .64 : 1);
+        return {
+          dx: Math.cos(angle) * length,
+          dy: Math.sin(angle) * length,
+          fall: .12 + Math.random() * .19,
+          color: burst.colors[Math.floor(Math.random() * burst.colors.length)],
+          phase: Math.random() * Math.PI * 2,
+          glints: Array.from({ length: 9 }, () => .08 + Math.random() * .95)
+        };
+      });
+    }
+
+    // Use the larger area of open sky, above and below on a phone or to either side on a wide display.
+    let positions;
+    function layout() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      ctx.scale(scale, scale);
+      ctx.lineCap = 'round';
+      ctx.globalCompositeOperation = 'lighter';
+      const side = (w - blessing.offsetWidth) / 2;
+      const top = (h - blessing.offsetHeight) / 2;
+      if (side > Math.max(85, top * .8)) {
+        const r = Math.min(side * .426, h * .23, 270);
+        const x = side - r * 1.24;
+        positions = [
+          [x, h * .3, r], [w - x - r * .33, h * .245, r * .74],
+          [w - x, h * .7, r * .91], [x + r * .41, h * .744, r * .55]
+        ];
+      } else {
+        const r = Math.min(w * .25, Math.max(38, top * .48));
+        positions = [
+          [w * .27, top * .48, r], [w * .73, top * .62, r * .73],
+          [w * .69, h - top * .59, r * .88], [w * .2, h - top * .65, r * .55]
+        ];
+      }
+    }
+
+    function glow(x, y, radius, color, opacity) {
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, color);
+      gradient.addColorStop(.3, color + '66');
+      gradient.addColorStop(1, color + '00');
+      ctx.globalAlpha = opacity;
+      ctx.fillStyle = gradient;
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+
+    function drawBurst(burst, [x, y, radius], elapsed) {
+      if (elapsed < 0) return;
+      const color = burst.colors[0];
+      if (elapsed < lift) {
+        const distance = (1 - elapsed / lift) ** 1.6;
+        const headY = y + distance * radius * 1.5;
+        const headX = x + (1 - x / (canvas.clientWidth / 2)) * distance * radius * .38;
+        glow(headX, headY, 11, '#ffe7a9', .92);
+        ctx.fillStyle = '#ffe5ad';
+        for (let i = 0; i < 19; i++) {
+          ctx.globalAlpha = (1 - i / 19) ** 2;
+          ctx.beginPath();
+          ctx.arc(headX + Math.sin(i * 3.7) * i * .1, headY + i * radius * .023, 1.55 - i * .06, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        return;
+      }
+
+      const t = Math.min(1, (elapsed - lift) / bloom);
+      const spread = 1 - (1 - t) ** 5;
+      const fall = t * t * (3 - 2 * t);
+      const flash = Math.max(0, 1 - t * 5);
+      const brightness = 1 - fall * .25;
+      const weight = Math.max(.8, Math.min(1.45, radius / 108));
+      glow(x, y, radius * 1.28, color, .14 + flash * .19);
+      glow(x, y, radius * (.18 + .27 * flash), '#ffdda0', .44 + flash * .52);
+
+      for (const ray of burst.rays) {
+        const dx = ray.dx * radius * spread;
+        const dy = ray.dy * radius * spread;
+        const drop = ray.fall * radius * fall;
+        const sparkle = .75 + .25 * Math.sin(ray.phase + t * 17);
+        const tail = .04 + fall * .12;
+        const end = .78 + Math.sin(ray.phase) * .11;
+        ctx.strokeStyle = ray.color;
+        ctx.lineWidth = weight * .85;
+        ctx.globalAlpha = brightness * (.37 + sparkle * .33);
+        ctx.beginPath();
+        ctx.moveTo(x + dx * tail, y + dy * tail + drop * tail ** 2);
+        ctx.quadraticCurveTo(x + dx * (tail + end) / 2,
+          y + dy * (tail + end) / 2 + drop * tail * end,
+          x + dx * end, y + dy * end + drop * end ** 2);
+        ctx.stroke();
+
+        ctx.fillStyle = ray.color;
+        ctx.globalAlpha = brightness * sparkle;
+        ctx.beginPath();
+        for (const f of ray.glints) {
+          const gx = x + dx * f;
+          const gy = y + dy * f + drop * f * f;
+          const size = weight * (.28 + f * .57);
+          ctx.moveTo(gx + size, gy);
+          ctx.arc(gx, gy, size, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        const tipX = x + dx;
+        const tipY = y + dy + drop;
+        glow(tipX, tipY, 5.5 * weight, ray.color, .62 * brightness * sparkle);
+        ctx.globalAlpha = brightness * sparkle;
+        ctx.fillStyle = '#fff3d3';
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, weight * 1.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const start = performance.now();
+    const duration = bursts[bursts.length - 1].delay + lift + bloom;
+    let elapsed = 0;
+    function paint() {
+      ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      bursts.forEach((burst, i) => drawBurst(burst, positions[i], elapsed - burst.delay));
+    }
+    function frame(now) {
+      elapsed = reducedMotion.matches ? duration : Math.min(duration, now - start);
+      paint();
+      if (elapsed < duration) requestAnimationFrame(frame);
+    }
+    layout();
+    frame(start);
+    function resize() {
+      layout();
+      paint();
+    }
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resize).observe(canvas);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+  }
+
+  function reveal(previous, next, heading) {
+    previous.hidden = true;
+    next.hidden = false;
+    state = next.id;
+    const title = document.getElementById(heading);
+    title.focus({ preventScroll: true });
+    if (next.getBoundingClientRect().top < 0) {
+      window.scrollTo(0, 0);
+    }
+    if (next === blessing) showFireworks();
+  }
+
+  openButton.addEventListener('click', () => {
+    if (state !== 'cover') return;
+    state = 'opening';
+    openButton.disabled = true;
+    if (reducedMotion.matches) {
+      reveal(cover, letter, 'letter-title');
+      return;
+    }
+    cover.classList.add('opening');
+    window.setTimeout(() => {
+      reveal(cover, letter, 'letter-title');
+    }, 780);
+  }, { once: true });
+
+  lightButton.addEventListener('click', () => {
+    if (state !== 'letter') return;
+    state = 'lighting';
+    lightButton.disabled = true;
+    if (reducedMotion.matches) {
+      reveal(letter, blessing, 'blessing-title');
+      return;
+    }
+    letter.classList.add('leaving');
+    window.setTimeout(() => {
+      reveal(letter, blessing, 'blessing-title');
+    }, 280);
+  }, { once: true });
+})();
+</script>
+</body>
+</html>
